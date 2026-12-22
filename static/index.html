@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel Maker</title>
+<link rel="icon" href="/icon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-find" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10.5 9.2 4.6 2.8-4.6 2.8z"/></symbol>
+  <symbol id="i-moment" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.6"/><circle cx="6.5" cy="17.5" r="2.6"/><path d="M8.8 7.8 20 17M8.8 16.2 20 7"/></symbol>
+  <symbol id="i-clips" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2.500"/><rect x="3" y="14" width="4.800" height="6" rx="1.600"/><rect x="9.600" y="14" width="4.800" height="6" rx="1.600"/><rect x="16.200" y="14" width="4.800" height="6" rx="1.600"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v7.500a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM9.500 20.500v-6h5v6"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2-4.500.300 1.500 1 2.300 2 2.500C10.500 9 10.500 6 12 3z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7.5V5h14v2.500M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7.500" height="10" rx="2.400"/><rect x="13" y="3.500" width="7.500" height="6" rx="2.400"/><rect x="3.500" y="15.500" width="7.500" height="5" rx="2.200"/><rect x="13" y="11.500" width="7.500" height="9" rx="2.400"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M4.500 19.500h15"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.500 9.500 12 5l4.500 4.500M4.500 19.500h15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
+  <symbol id="i-magic" viewBox="0 0 24 24"><path d="M12 3.500 14 10l6.500 2-6.500 2-2 6.500L10 14l-6.500-2L10 10z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.300"/><circle cx="9" cy="17" r="2.300"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M8 5.500v13l11-6.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path class="fill" d="M7 5.500h3.500v13H7zM13.500 5.500H17v13h-3.500z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<nav id="side">
+  <div class="logo" title="Reel Maker"><i></i></div>
+  <div id="tabs" aria-label="Steps">
+    <button data-tab="find" class="on"><svg><use href="#i-home"/></svg>Home</button>
+    <hr>
+    <button data-tab="moment"><svg><use href="#i-moment"/></svg>Moment</button>
+    <button data-tab="text"><svg><use href="#i-text"/></svg>Text</button>
+    <button data-tab="look"><svg><use href="#i-look"/></svg>Look</button>
+    <button data-tab="save"><svg><use href="#i-save"/></svg>Export</button>
+  </div>
+  <div class="low">
+    <button id="openReels"><svg><use href="#i-grid"/></svg>My reels</button>
+    <button id="openSettings"><svg><use href="#i-gear"/></svg>Settings</button>
+    <span id="net" class="net" title="Internet connection"></span>
+  </div>
+</nav>
+
+<main>
+  <section id="panel">
+    <div id="mode" class="seg" role="tablist"><button data-go="find" role="tab"><svg><use href="#i-find"/></svg>Reel Maker</button><button data-go="clips" role="tab"><svg><use href="#i-clips"/></svg>Clipper</button></div>
+    <!-- VIDEO -->
+    <div class="tab on" id="tab-find">
+      <h1>What are we making today?</h1>
+      <button id="auto" class="magic"><span class="orb"><svg><use href="#i-magic"/></svg></span><span><strong>Make it for me</strong><small>Finds a video, picks the best moment, adds text and a look</small></span><svg class="go"><use href="#i-next"/></svg></button>
+      <div class="duo">
+        <form id="linkForm" class="field"><svg><use href="#i-link"/></svg><input id="link" type="url" placeholder="Paste a YouTube, Instagram, TikTok or X link" aria-label="Video link"><button class="main">Open</button></form>
+        <button id="uploadBtn" class="soft tall"><svg><use href="#i-up"/></svg>Upload video</button><input type="file" id="upload" accept="video/*,.mkv" hidden>
+      </div>
+      <form id="searchForm" class="box">
+        <div class="field big"><svg><use href="#i-search"/></svg><select id="cat" aria-label="Kind of video">
+            <option value="any">All videos</option><option value="new_movies">New movies</option><option value="old_movies">Old movies</option><option value="tv_shows">TV shows</option><option value="memes">Memes</option><option value="animals">Funny animals</option><option value="cartoons">Cartoons</option><option value="talk_shows">Talk shows</option><option value="sports">Sports</option>
+          </select><input id="q" placeholder="Movie, show, actor, or leave empty for ideas" aria-label="Search"><button class="main">Search</button></div>
+        <div id="chips" class="chips"></div>
+        <div class="row filters">
+          <select id="len" aria-label="Length"><option value="medium">Under 10 minutes</option><option value="short">Under 1 minute</option><option value="any">Any length</option><option value="long">Over 10 minutes</option></select>
+          <select id="sort" aria-label="Sort"><option value="views">Most viewed</option><option value="relevance">Best match</option></select>
+          <select id="src" aria-label="Where to search"><option value="youtube">YouTube</option><option value="archive">Free classic films</option></select>
+          <label class="check"><input type="checkbox" id="eng" checked>English only</label>
+        </div>
+      </form>
+      <p id="found" class="hint"></p>
+      <div id="results" class="grid"></div>
+      <div class="hotbox" id="hotReel"></div>
+    </div>
+
+    <!-- CLIPS -->
+    <div class="tab" id="tab-clips">
+      <h1>One long video, many clips</h1>
+      <p class="hint lead">Podcasts, streams, interviews, stand-up, full episodes. Hours are fine.</p>
+      <form id="clipForm" class="box hot">
+        <div class="duo first"><div class="field big"><svg><use href="#i-link"/></svg><input id="clipLink" type="url" placeholder="Paste a link to a long video" aria-label="Long video link"></div><button type="button" id="clipUpload" class="soft tall"><svg><use href="#i-up"/></svg>Upload</button><input type="file" id="clipFile" accept="video/*,.mkv" hidden></div>
+        <div class="row gap opts">
+          <label class="col">How many<select id="clipCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label>
+          <label class="col">Clip length<select id="clipLength"><option value="auto">Best for each moment</option><option value="short">12 to 30 seconds</option><option value="medium">25 to 60 seconds</option><option value="long">50 to 95 seconds</option></select></label>
+          <label class="col">Look for<select id="clipStyle"><option value="any">Anything good</option><option value="funny">Funny moments</option><option value="story">Stories</option><option value="advice">Advice and motivation</option><option value="drama">Drama</option><option value="facts">Interesting facts</option></select></label>
+          <label class="col grow">Only about (optional)<input id="clipTopic" placeholder="money, dating, a name..."></label>
+        </div>
+        <div class="row between"><label class="check"><input type="checkbox" id="clipBest">Up to 4K (slower)</label><button class="main tall" id="clipGo"><svg><use href="#i-magic"/></svg>Get clips</button></div>
+      </form>
+      <div id="clipRun" class="box runbar" hidden><div class="spin small"></div><div class="grow"><b id="clipStep"></b><div class="bar"><i id="clipBar"></i></div></div><button id="clipStop" class="soft">Cancel</button></div>
+      <div id="clipHead" hidden><div class="row between"><h2 id="clipTitle"></h2><label class="check"><input type="checkbox" id="clipAll">Select all</label></div>
+        <div class="box row batch"><label>Look<select id="clipLook"></select></label><label>Text<select id="clipText"><option value="title">Best line from the clip</option><option value="none">No text</option></select></label><span class="grow"></span><button id="clipSave" class="main"><svg><use href="#i-save"/></svg><span>Create selected reels</span></button></div></div>
+      <div id="clipGrid" class="clipgrid"></div>
+      <div id="clipOld"></div>
+      <div class="hotbox" id="hotClip"></div>
+    </div>
+
+    <!-- MOMENT -->
+    <div class="tab" id="tab-moment">
+      <h1>Pick the moment</h1>
+      <p class="hint" id="momentHint">Open a video first.</p>
+      <div id="moments" class="moments"></div>
+      <div class="box"><h2>Trim</h2>
+        <div class="row"><label>Start<input id="start" type="number" step="0.1" min="0"></label><label>End<input id="end" type="number" step="0.1" min="0"></label>
+          <button id="setStart" class="soft" title="Use the current preview position">Start here</button><button id="setEnd" class="soft" title="Use the current preview position">End here</button><button id="snap" class="soft">Finish the sentence</button></div>
+        <p class="hint" id="lenHint"></p></div>
+      <div class="box"><h2>Transcript</h2><p class="hint">Click a line to start there. Shift-click to end there.</p><div id="transcript" class="transcript"></div></div>
+    </div>
+
+    <!-- TEXT -->
+    <div class="tab" id="tab-text">
+      <h1>Say something funny</h1>
+      <div class="box"><h2>Main text</h2>
+        <textarea id="hook" rows="2" placeholder="Write it here, or pick an idea below"></textarea>
+        <div class="row between"><span class="hint">Put *stars* around words to color them</span><span class="row"><button id="clearHook" class="soft">Clear</button><button id="grammar" class="soft">Check US English</button></span></div>
+        <div id="grammarOut"></div></div>
+      <div class="box"><h2>Ideas</h2>
+        <div class="row"><select id="topic" aria-label="Topic"><option value="any">Any topic</option><option value="dating">Dating and couples</option><option value="family">Family</option><option value="friends">Friends</option><option value="work">Work</option><option value="money">Money</option><option value="gym">Gym</option><option value="food">Food</option><option value="sleep">Sleep</option><option value="phone">Phone</option><option value="school">School</option><option value="travel">Travel</option><option value="pets">Pets</option><option value="home">Home</option><option value="social">Social life</option><option value="holidays">Holidays</option></select>
+          <select id="pov" aria-label="Point of view"><option value="mix">Everyone, balanced</option><option value="men">From a man's side</option><option value="women">From a woman's side</option><option value="anyone">Neutral only</option></select>
+          <button id="moreIdeas" class="main">New ideas</button></div>
+        <div id="ideas" class="ideas"></div></div>
+      <div class="box"><h2>Subtitles</h2>
+        <div class="row gap"><label class="check"><input type="checkbox" id="subsOn" checked>Show subtitles</label><label class="check"><input type="checkbox" id="censor" checked>Censor swear words</label><label>Color<input type="color" id="subColor"></label></div>
+        <div class="sliders"><label>Size<input type="range" id="subSize" min="28" max="80"></label><label>Height<input type="range" id="subPos" min="8" max="94"></label></div>
+        <div id="subs" class="subs"></div></div>
+      <div class="box"><h2>Post caption</h2>
+        <textarea id="caption" rows="2" placeholder="One short line for the post"></textarea>
+        <div class="row"><label class="check"><input type="checkbox" id="credit" checked>Add credit</label><input id="creditText" class="grow" aria-label="Credit"></div>
+        <div class="row tagrow"><label class="check"><input type="checkbox" id="tagsOn" checked>Add hashtags</label><input id="tags" class="grow" placeholder="#hashtags" aria-label="Hashtags"></div>
+        <div id="capIdeas" class="chips"></div>
+        <div class="row"><button id="writePost" class="main"><svg><use href="#i-magic"/></svg>Write caption and hashtags</button><button id="copyCap" class="soft">Copy all</button></div></div>
+    </div>
+
+    <!-- LOOK -->
+    <div class="tab" id="tab-look">
+      <div class="row between"><h1>Choose a look</h1><button id="shuffle" class="soft"><svg><use href="#i-magic"/></svg>Surprise me</button></div>
+      <div id="looksFilter" class="chips"></div>
+      <div id="templates" class="templates"></div>
+
+      <div class="box hot" id="postBox" hidden><h2>Your page on the post</h2>
+        <div class="who">
+          <button id="avatarBtn" class="avatar" title="Change the picture"><img id="avatarImg" alt="" hidden><svg><use href="#i-up"/></svg></button><input type="file" id="avatarFile" accept="image/*" hidden>
+          <div class="grow"><label class="col">Page name<input id="pageName" maxlength="40" placeholder="Your Page"></label><label class="col">Username<input id="pageHandle" maxlength="40" placeholder="@yourpage"></label></div>
+        </div>
+        <div class="row gap"><button id="avatarPick" class="soft">Upload picture</button><button id="avatarDel" class="soft">Remove picture</button><label>Name color<input type="color" id="nameColor"></label><label>Username color<input type="color" id="handleColor"></label></div>
+        <div class="sliders"><label>Picture size<input type="range" id="avatarSize" min="70" max="170"></label><label>Picture shape<select id="avatarShape"><option value="circle">Circle</option><option value="rounded">Rounded square</option></select></label></div>
+        <p class="hint">Saved on this computer and used on every Page post template.</p></div>
+
+      <div class="box"><h2>Video</h2>
+        <div class="row gap"><label>Shape<select id="shape"><option value="full">Full screen</option><option value="4:5">Tall 4:5</option><option value="1:1">Square</option><option value="5:4">5:4</option><option value="4:3">4:3</option><option value="16:9">Wide 16:9</option><option value="original">Original shape</option></select></label>
+          <label class="check"><input type="checkbox" id="protect" checked>Protect quality</label><label class="check"><input type="checkbox" id="follow" checked>Follow faces</label><label class="check"><input type="checkbox" id="bars" checked>Remove black bars</label></div>
+        <div class="sliders"><label>Rounded corners<input type="range" id="radius" min="0" max="90"></label><label>Side margin<input type="range" id="inset" min="0" max="160"></label><label>Border<input type="range" id="frame" min="0" max="30"></label><label>Move video<input type="range" id="dy" min="-400" max="400"></label><label>Crop left / right<input type="range" id="nudge" min="-50" max="50"></label><label>Crop up / down<input type="range" id="cy" min="0" max="100"></label><label>Zoom<input type="range" id="zoom" min="100" max="250"></label></div></div>
+      <div class="box"><h2>Text style</h2>
+        <div class="row gap"><label>Font<select id="font"></select></label><label>Align<select id="align"><option value="center">Center</option><option value="left">Left</option></select></label><label>Color<input type="color" id="color"></label><label>*Star* color<input type="color" id="accent"></label></div>
+        <div class="sliders"><label>Size<input type="range" id="size" min="40" max="140"></label><label>Outline<input type="range" id="outline" min="0" max="16"></label><label>Height, full screen<input type="range" id="hy" min="10" max="85"></label></div>
+        <div class="row gap"><label class="check"><input type="checkbox" id="caps">ALL CAPS</label><label class="check"><input type="checkbox" id="box">Box behind text</label><label>Box<input type="color" id="boxColor"></label></div></div>
+      <div class="box"><h2>Background</h2>
+        <div class="row gap"><label>Type<select id="bg"><option value="color">One color</option><option value="grad">Two colors</option><option value="blur">Blurred video</option><option value="paper">Notebook paper</option></select></label><label>Color<input type="color" id="c1"></label><label>Second<input type="color" id="c2"></label><label>Border<input type="color" id="frameColor"></label></div></div>
+      <div class="box row"><input id="lookName" placeholder="Name this look to use it again" class="grow"><button id="saveLook" class="main">Save my look</button></div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="tab" id="tab-save">
+      <h1>Ready to export</h1>
+      <div class="box"><h2>Sound</h2>
+        <div class="row gap"><label>Original sound<select id="audioMode"><option value="keep">Keep</option><option value="mute">Mute</option></select></label><button id="musicBtn" class="soft">Add music</button><input type="file" id="music" accept="audio/*" hidden><span id="musicName" class="hint"></span></div>
+        <div class="sliders"><label>Original volume<input type="range" id="vol" min="0" max="200"></label><label>Music volume<input type="range" id="musicVol" min="0" max="150"></label></div></div>
+      <div class="box"><h2>Before you post</h2><ul id="checks" class="checks"></ul></div>
+      <div class="box"><h2>File</h2><div class="row"><input id="fileName" class="grow" placeholder="File name"><button id="export" class="main tall"><svg><use href="#i-save"/></svg>Create reel</button></div><div id="done"></div></div>
+    </div>
+  </section>
+  <footer id="nextBar"><button id="back" class="soft">Back</button><span id="nowOpen"></span><button id="next" class="main">Next<svg><use href="#i-next"/></svg></button></footer>
+</main>
+
+<aside>
+  <div class="phone"><canvas id="view" width="1080" height="1920"></canvas><div id="empty"><svg><use href="#i-find"/></svg>Your reel shows up here</div></div>
+  <div class="play">
+    <button id="play" class="round" aria-label="Play or pause"><svg class="a"><use href="#i-play"/></svg><svg class="b"><use href="#i-pause"/></svg></button>
+    <div class="track" id="track"><div id="range"></div><div id="head"></div><button class="grip" id="gripA" aria-label="Start"></button><button class="grip" id="gripB" aria-label="End"></button></div>
+    <button id="muteView" class="round" aria-label="Mute preview"><svg class="a"><use href="#i-sound"/></svg><svg class="b"><use href="#i-mute"/></svg></button>
+  </div>
+  <div class="row between under"><span id="time">0.0 s</span><span id="quality" class="pill"></span><label class="check"><input type="checkbox" id="guides">Safe area</label></div>
+</aside>
+
+<video id="vid" playsinline preload="auto" hidden></video>
+<div id="busy" hidden><div class="card"><div class="spin"></div><h3 id="busyTitle">Working...</h3><p id="busyStep"></p><div class="bar"><i id="busyBar"></i></div><button id="busyStop" class="soft">Cancel</button></div></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="drop" hidden>Drop your video here</div>
+<script src="/app.js"></script>
+</body>
+</html>
