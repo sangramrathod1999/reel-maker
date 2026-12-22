@@ -1,0 +1,8 @@
+My Reels/
+venv/
+dist/
+__pycache__/
+*.pyc
+ffmpeg_path.txt
+ideas-new.txt
+.env
